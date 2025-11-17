@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jovy Gadget Store - Book a Repair</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --success: #10b981;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e69500;
+        }
+        
+        .btn-large {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1598128558393-8ffc423f8f5b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: modalOpen 0.4s;
+        }
+        
+        @keyframes modalOpen {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .modal-header h2 {
+            color: var(--dark);
+            font-size: 1.8rem;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+        
+        .close-btn:hover {
+            color: var(--dark);
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 15px;
+            border: 2px dashed #d1d5db;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .file-upload-label:hover {
+            border-color: var(--primary);
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+        
+        .file-upload-label i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .file-upload-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .form-submit {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .submit-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Repair Options */
+        .repair-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .repair-option-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .repair-option-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .repair-option-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .repair-option-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+            border-radius: 10px;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-col a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div style="width: 50px; height: 50px; background-color: var(--primary); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">JGS</div>
+                <h1>Jovy Gadget Store</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Professional Phone Repairs</h1>
+            <p>Fast, reliable, and affordable repair services for all your devices</p>
+            <button id="openRepairForm" class="btn btn-large">Book a Repair Now</button>
+        </div>
+    </section>
+
+    <!-- Repair Options -->
+    <section class="container">
+        <h2 style="text-align: center; margin-bottom: 30px; font-size: 2rem;">Our Repair Services</h2>
+        <div class="repair-options">
+            <div class="repair-option-card">
+                <h3>Screen Replacement</h3>
+                <p>Quality replacements for all brands with warranty</p>
+                <button class="btn" data-service="Screen Replacement">Book This Service</button>
+            </div>
+            <div class="repair-option-card">
+                <h3>Battery Replacement</h3>
+                <p>Diagnostics, replacements, and calibration for optimal performance</p>
+                <button class="btn" data-service="Battery Replacement">Book This Service</button>
+            </div>
+            <div class="repair-option-card">
+                <h3>Software Issues</h3>
+                <p>OS updates, virus removal, data backup, and restoration</p>
+                <button class="btn" data-service="Software Issues">Book This Service</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book a Repair Modal -->
+    <div id="repairModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Book a Repair Service</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="repairForm">
+                    <div class="form-group">
+                        <label for="deviceType">Device Type *</label>
+                        <select id="deviceType" class="form-control" required>
+                            <option value="">Select Device Type</option>
+                            <option value="Smartphone">Smartphone</option>
+                            <option value="Tablet">Tablet</option>
+                            <option value="Laptop">Laptop</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="deviceBrand">Device Brand *</label>
+                        <select id="deviceBrand" class="form-control" required>
+                            <option value="">Select Brand</option>
+                            <option value="Apple">Apple</option>
+                            <option value="Samsung">Samsung</option>
+                            <option value="Tecno">Tecno</option>
+                            <option value="Infinix">Infinix</option>
+                            <option value="Huawei">Huawei</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="deviceModel">Device Model *</label>
+                        <input type="text" id="deviceModel" class="form-control" placeholder="e.g., iPhone 13, Samsung A32" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="repairService">Repair Service Needed *</label>
+                        <select id="repairService" class="form-control" required>
+                            <option value="">Select Service</option>
+                            <option value="Screen Replacement">Screen Replacement</option>
+                            <option value="Battery Replacement">Battery Replacement</option>
+                            <option value="Charging Port Repair">Charging Port Repair</option>
+                            <option value="Camera Repair">Camera Repair</option>
+                            <option value="Software Issues">Software Issues</option>
+                            <option value="Water Damage">Water Damage</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="issueDescription">Issue Description *</label>
+                        <textarea id="issueDescription" class="form-control" placeholder="Please describe the issue in detail..." required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerName">Your Name *</label>
+                            <input type="text" id="customerName" class="form-control" placeholder="Full Name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customerPhone">Phone Number *</label>
+                            <input type="tel" id="customerPhone" class="form-control" placeholder="+256 XXX XXX XXX" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customerEmail">Email Address</label>
+                        <input type="email" id="customerEmail" class="form-control" placeholder="your.email@example.com">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="preferredDate">Preferred Date</label>
+                            <input type="date" id="preferredDate" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="preferredTime">Preferred Time</label>
+                            <select id="preferredTime" class="form-control">
+                                <option value="">Any Time</option>
+                                <option value="Morning (9AM-12PM)">Morning (9AM-12PM)</option>
+                                <option value="Afternoon (12PM-4PM)">Afternoon (12PM-4PM)</option>
+                                <option value="Evening (4PM-7PM)">Evening (4PM-7PM)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="serviceType">Service Type</label>
+                        <select id="serviceType" class="form-control">
+                            <option value="Walk-in">Walk-in Service</option>
+                            <option value="Mail-in">Mail-in Service</option>
+                            <option value="Pickup/Delivery">Pickup & Delivery</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Upload Image (Optional)</label>
+                        <div class="file-upload">
+                            <label for="deviceImage" class="file-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Click to upload image of your device</span>
+                            </label>
+                            <input type="file" id="deviceImage" class="file-upload-input" accept="image/*">
+                        </div>
+                    </div>
+                    
+                    <div class="form-submit">
+                        <button type="submit" class="submit-btn">Submit Repair Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Jovy Gadget Store</h3>
+                    <p>Your trusted partner for phone repairs, accessories, and new devices in Seguku.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Seguku alongside Entebbe Road</li>
+                        <li><i class="fas fa-phone"></i> +256 703 476257</li>
+                        <li><i class="fas fa-envelope"></i> jovygadgets@gmail.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM-7PM, Sun: 10AM-5PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Jovy Gadget Store. All Rights Reserved. | "We Fix, You Smile."</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Modal functionality
+        const openRepairFormBtn = document.getElementById('openRepairForm');
+        const repairModal = document.getElementById('repairModal');
+        const closeBtn = document.querySelector('.close-btn');
+        const repairServiceBtns = document.querySelectorAll('.repair-option-card .btn');
+        
+        // Open modal when clicking the main button
+        openRepairFormBtn.addEventListener('click', function() {
+            repairModal.style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        });
+        
+        // Open modal with pre-selected service when clicking service buttons
+        repairServiceBtns.forEach(button => {
+            button.addEventListener('click', function() {
+                const service = this.getAttribute('data-service');
+                document.getElementById('repairService').value = service;
+                repairModal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Close modal when clicking close button
+        closeBtn.addEventListener('click', function() {
+            repairModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close modal when clicking outside the modal content
+        window.addEventListener('click', function(event) {
+            if (event.target === repairModal) {
+                repairModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Form submission
+        document.getElementById('repairForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const deviceType = document.getElementById('deviceType').value;
+            const deviceBrand = document.getElementById('deviceBrand').value;
+            const deviceModel = document.getElementById('deviceModel').value;
+            const repairService = document.getElementById('repairService').value;
+            const issueDescription = document.getElementById('issueDescription').value;
+            const customerName = document.getElementById('customerName').value;
+            const customerPhone = document.getElementById('customerPhone').value;
+            
+            // Simple validation
+            if (!deviceType || !deviceBrand || !deviceModel || !repairService || !issueDescription || !customerName || !customerPhone) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // In a real implementation, you would send this data to your server
+            alert('Thank you! Your repair request has been submitted. We will contact you shortly.');
+            
+            // Close modal and reset form
+            repairModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            this.reset();
+        });
+        
+        // File upload display
+        document.getElementById('deviceImage').addEventListener('change', function(e) {
+            const fileName = e.target.files[0] ? e.target.files[0].name : 'No file chosen';
+            document.querySelector('.file-upload-label span').textContent = fileName;
+        });
+    </script>
+</body>
+</html>
